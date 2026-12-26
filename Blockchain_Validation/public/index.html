@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Blockchain Block Validation</h1>
+
+    <form id="blockForm">
+        <input id="data" placeholder="Block Data" required>
+        <input id="sender" placeholder="Sender" required>
+        <input id="receiver" placeholder="Receiver" required>
+        <input id="amount" type="number" placeholder="Amount" min="1" required>
+        <input id="nonce" type="number" placeholder="Nonce" min="0" required>
+
+        <button type="submit">Add Block</button>
+    </form>
+
+    <button onclick="validateBlockchain()">
+        Validate Blockchain
+    </button>
+
+    <p id="result"></p>
+    <div id="blocks"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
