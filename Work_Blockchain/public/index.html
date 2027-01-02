@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof of Work - Blockchain Mining</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Proof of Work - Blockchain Mining</h1>
+    <p>Mine a block by solving a SHA-256 cryptographic puzzle</p>
+
+    <div class="container">
+        <h2>Mine a New Block</h2>
+
+        <label for="data">Block Data / Transaction</label>
+        <input id="data" placeholder="Enter transaction data">
+
+        <label for="difficulty">Mining Difficulty</label>
+
+        <select id="difficulty">
+            <option value="2">2 Leading Zeros</option>
+            <option value="3">3 Leading Zeros</option>
+            <option value="4">4 Leading Zeros</option>
+            <option value="5">5 Leading Zeros</option>
+        </select>
+
+        <button id="mineBtn" onclick="mineBlock()" disabled>
+            Mine Block
+        </button>
+
+        <button id="validateBtn" onclick="validateBlockchain()" disabled>
+            Validate Blockchain
+        </button>
+
+        <p id="status"></p>
+    </div>
+
+    <div class="container" id="output" hidden>
+
+        <h2>Mining Results</h2>
+
+        <table>
+            <tr>
+                <th>Block Index</th>
+                <td id="blockIndex"></td>
+            </tr>
+
+            <tr>
+                <th>Timestamp</th>
+                <td id="blockTime"></td>
+            </tr>
+
+            <tr>
+                <th>Block Data / Transaction</th>
+                <td id="blockData"></td>
+            </tr>
+
+            <tr>
+                <th>Difficulty</th>
+                <td id="diff"></td>
+            </tr>
+
+            <tr>
+                <th>Target Prefix</th>
+                <td id="target"></td>
+            </tr>
+
+            <tr>
+                <th>Previous Hash</th>
+                <td id="prev"></td>
+            </tr>
+
+            <tr>
+                <th>Successful Nonce</th>
+                <td id="nonce"></td>
+            </tr>
+
+            <tr>
+                <th>New Hash</th>
+                <td id="hash"></td>
+            </tr>
+
+            <tr>
+                <th>Total Attempts</th>
+                <td id="attempts"></td>
+            </tr>
+
+            <tr>
+                <th>Mining Time</th>
+                <td id="time"></td>
+            </tr>
+
+            <tr>
+                <th>Hash Verification</th>
+                <td id="verification"></td>
+            </tr>
+        </table>
+
+    </div>
+
+    <h2>Blockchain</h2>
+
+    <div id="blockchain"></div>
+
+    <div class="container">
+
+        <h2>Mining History - Difficulty Comparison</h2>
+
+        <div style="overflow-x: auto;">
+            <table id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>Block Index</th>
+                        <th>Difficulty</th>
+                        <th>Nonce</th>
+                        <th>Attempts</th>
+                        <th>Mining Time</th>
+                        <th>Generated Hash</th>
+                        <th>Verification</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyBody"></tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
